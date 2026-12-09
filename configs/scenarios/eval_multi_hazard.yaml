@@ -1,0 +1,54 @@
+name: "eval_multi_hazard"
+description: "Multi-hazard evaluation: six vessels from distinct azimuths with mixed speeds, threat levels, and course changes."
+simulation:
+  duration_s: 120.0
+  dt_s: 0.1
+  seed: 202
+
+occlusions: []
+
+vessels:
+  - vessel_id: "V01_FAST_NE"
+    name: "Fast Approach NE"
+    initial_position_m: [1400.0, 1200.0]
+    speed_mps: 14.0
+    heading_deg: 220.0
+    maneuvers: []
+
+  - vessel_id: "V02_CARGO_W"
+    name: "Cargo Vessel West"
+    initial_position_m: [-1900.0, 250.0]
+    speed_mps: 7.5
+    heading_deg: 352.0
+    maneuvers: []
+
+  - vessel_id: "V03_PATROL_S"
+    name: "Maneuvering Vessel South"
+    initial_position_m: [150.0, -1600.0]
+    speed_mps: 11.0
+    heading_deg: 95.0
+    maneuvers:
+      - time_s: 45.0
+        new_heading_deg: 82.0
+        new_speed_mps: 13.0
+
+  - vessel_id: "V04_PASSING_NW"
+    name: "Passing Vessel NW"
+    initial_position_m: [-1300.0, 1400.0]
+    speed_mps: 8.0
+    heading_deg: 20.0
+    maneuvers: []
+
+  - vessel_id: "V05_RECEDING_E"
+    name: "Receding Vessel East"
+    initial_position_m: [900.0, -300.0]
+    speed_mps: 6.0
+    heading_deg: 340.0
+    maneuvers: []
+
+  - vessel_id: "V06_LATE_SE"
+    name: "Fast Craft SE"
+    initial_position_m: [1300.0, -1350.0]
+    speed_mps: 15.0
+    heading_deg: 136.0
+    maneuvers: []

@@ -1,0 +1,12 @@
+/**:
+  ros__parameters:
+    architecture: "D"
+    baseline_config: "configs/sensor_baseline.yaml"
+    scenario_config: "configs/scenarios/eval_crossing.yaml"
+    actuator_profile: "direct_drive_bldc"
+    seed: 42
+    publish_rate_hz: 10.0
+    world_frame_id: "map"
+    camera_base_frame_id: "base_link"
+    camera_pan_joint_name: "camera_pan_joint"
+    rviz_scale_factor: 0.01   # 100 m maritime = 1.0 m RViz visual scale (optional)

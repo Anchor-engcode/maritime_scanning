@@ -1,0 +1,46 @@
+name: "eval_high_load"
+description: "High-load stress scenario: 16 simultaneous maritime targets across all azimuths to evaluate scheduler scaling, revisit staleness, and runtime."
+simulation:
+  duration_s: 120.0
+  dt_s: 0.1
+  seed: 505
+
+occlusions: []
+
+# Procedural + explicit target generation supported by world.py
+procedural_vessels:
+  count: 12
+  min_range_m: 900.0
+  max_range_m: 2200.0
+  min_speed_mps: 5.0
+  max_speed_mps: 15.0
+  inbound_fraction: 0.65
+
+vessels:
+  - vessel_id: "V01_HIGH_THREAT_E"
+    name: "Priority Inbound East"
+    initial_position_m: [1450.0, 120.0]
+    speed_mps: 15.0
+    heading_deg: 185.0
+    maneuvers: []
+
+  - vessel_id: "V02_HIGH_THREAT_NW"
+    name: "Priority Inbound NW"
+    initial_position_m: [-1100.0, 1150.0]
+    speed_mps: 14.0
+    heading_deg: 315.0
+    maneuvers: []
+
+  - vessel_id: "V03_HIGH_THREAT_S"
+    name: "Priority Inbound South"
+    initial_position_m: [-80.0, -1550.0]
+    speed_mps: 13.5
+    heading_deg: 87.0
+    maneuvers: []
+
+  - vessel_id: "V04_CROSS_W"
+    name: "Crossing West"
+    initial_position_m: [-1700.0, -400.0]
+    speed_mps: 10.0
+    heading_deg: 18.0
+    maneuvers: []

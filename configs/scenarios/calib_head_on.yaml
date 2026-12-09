@@ -1,0 +1,16 @@
+name: "calib_head_on"
+description: "Calibration scenario: single vessel on a controlled head-on approach from East (0 deg) to validate motion, FOV observation, and CPA/TCPA equations."
+simulation:
+  duration_s: 100.0
+  dt_s: 0.1
+  seed: 101
+
+occlusions: []
+
+vessels:
+  - vessel_id: "V01_HEAD_ON"
+    name: "Calib Target Alpha"
+    initial_position_m: [1500.0, 0.0]
+    speed_mps: 10.0
+    heading_deg: 180.0   # Moving directly West toward origin (0, 0)
+    maneuvers: []

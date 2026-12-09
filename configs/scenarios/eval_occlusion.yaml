@@ -1,0 +1,45 @@
+name: "eval_occlusion"
+description: "Occlusion evaluation: simplified structural obstructions (e.g., offshore wind turbine masts or headland sectors) blocking optical line-of-sight."
+simulation:
+  duration_s: 120.0
+  dt_s: 0.1
+  seed: 404
+
+occlusions:
+  - name: "Turbine_Mast_NE"
+    azimuth_start_deg: 35.0
+    azimuth_end_deg: 65.0
+    min_range_m: 400.0
+  - name: "Headland_SW"
+    azimuth_start_deg: 205.0
+    azimuth_end_deg: 245.0
+    min_range_m: 600.0
+
+vessels:
+  - vessel_id: "V01_OCC_NE"
+    name: "Transiting Behind Mast"
+    initial_position_m: [1400.0, 700.0]
+    speed_mps: 10.5
+    heading_deg: 135.0
+    maneuvers: []
+
+  - vessel_id: "V02_OCC_SW"
+    name: "Emerging From Headland"
+    initial_position_m: [-1200.0, -1100.0]
+    speed_mps: 11.0
+    heading_deg: 42.0
+    maneuvers: []
+
+  - vessel_id: "V03_CLEAR_E"
+    name: "Clear Channel East"
+    initial_position_m: [1700.0, -100.0]
+    speed_mps: 9.0
+    heading_deg: 178.0
+    maneuvers: []
+
+  - vessel_id: "V04_CLEAR_NW"
+    name: "Clear Channel NW"
+    initial_position_m: [-1100.0, 1250.0]
+    speed_mps: 12.5
+    heading_deg: 312.0
+    maneuvers: []

@@ -1,0 +1,169 @@
+simulation:
+  dt_s: 0.1
+  duration_s: 120.0
+  seed: 303
+  world_radius_m: 3000.0
+  own_position_m:
+  - 0.0
+  - 0.0
+  own_velocity_mps:
+  - 0.0
+  - 0.0
+sensor:
+  horizontal_fov_deg: 60.0
+  max_range_m: 2500.0
+  min_range_m: 15.0
+  base_detection_prob: 0.92
+  range_decay_factor: 0.18
+  bearing_noise_std_deg: 0.35
+  range_noise_std_m: 12.0
+  num_sectors: 12
+architectures:
+  fixed_azimuth_deg: 0.0
+  multi_fixed_count: 6
+  multi_fixed_spacing_deg: 60.0
+  constant_rate_deg_per_s: 60.0
+actuator:
+  name: slip_ring_continuous
+  max_velocity_deg_s: 110.0
+  max_acceleration_deg_s2: 200.0
+  settling_time_s: 0.15
+  backlash_deg: 0.08
+  reversal_delay_s: 0.05
+  inertia_kg_m2: 0.095
+  coulomb_friction_nm: 0.22
+  viscous_friction_nm_s_rad: 0.05
+  aero_drag_coeff_nm_s2_rad2: 0.015
+  motor_efficiency: 0.8
+  quiescent_power_w: 7.5
+  continuous_rotation: true
+  min_angle_deg: -180.0
+  max_angle_deg: 180.0
+actuator_profiles:
+  direct_drive_bldc:
+    name: direct_drive_bldc
+    max_velocity_deg_s: 90.0
+    max_acceleration_deg_s2: 180.0
+    settling_time_s: 0.18
+    backlash_deg: 0.05
+    reversal_delay_s: 0.06
+    inertia_kg_m2: 0.085
+    coulomb_friction_nm: 0.12
+    viscous_friction_nm_s_rad: 0.04
+    aero_drag_coeff_nm_s2_rad2: 0.015
+    motor_efficiency: 0.82
+    quiescent_power_w: 6.0
+    continuous_rotation: true
+    min_angle_deg: -180.0
+    max_angle_deg: 180.0
+  geared_stepper:
+    name: geared_stepper
+    max_velocity_deg_s: 60.0
+    max_acceleration_deg_s2: 120.0
+    settling_time_s: 0.3
+    backlash_deg: 0.45
+    reversal_delay_s: 0.12
+    inertia_kg_m2: 0.11
+    coulomb_friction_nm: 0.25
+    viscous_friction_nm_s_rad: 0.07
+    aero_drag_coeff_nm_s2_rad2: 0.015
+    motor_efficiency: 0.65
+    quiescent_power_w: 14.0
+    continuous_rotation: true
+    min_angle_deg: -180.0
+    max_angle_deg: 180.0
+  slip_ring_continuous:
+    name: slip_ring_continuous
+    max_velocity_deg_s: 110.0
+    max_acceleration_deg_s2: 200.0
+    settling_time_s: 0.15
+    backlash_deg: 0.08
+    reversal_delay_s: 0.05
+    inertia_kg_m2: 0.095
+    coulomb_friction_nm: 0.22
+    viscous_friction_nm_s_rad: 0.05
+    aero_drag_coeff_nm_s2_rad2: 0.015
+    motor_efficiency: 0.8
+    quiescent_power_w: 7.5
+    continuous_rotation: true
+    min_angle_deg: -180.0
+    max_angle_deg: 180.0
+  oscillating_pan:
+    name: oscillating_pan
+    max_velocity_deg_s: 75.0
+    max_acceleration_deg_s2: 150.0
+    settling_time_s: 0.22
+    backlash_deg: 0.2
+    reversal_delay_s: 0.1
+    inertia_kg_m2: 0.08
+    coulomb_friction_nm: 0.15
+    viscous_friction_nm_s_rad: 0.045
+    aero_drag_coeff_nm_s2_rad2: 0.015
+    motor_efficiency: 0.78
+    quiescent_power_w: 5.5
+    continuous_rotation: false
+    min_angle_deg: -175.0
+    max_angle_deg: 175.0
+tracking:
+  process_noise_std_mps2: 0.15
+  initial_pos_std_m: 25.0
+  initial_vel_std_mps: 5.0
+  track_coast_timeout_s: 45.0
+threat_assessment:
+  dcpa_critical_m: 250.0
+  dcpa_warning_m: 800.0
+  tcpa_warning_horizon_s: 180.0
+  weight_dcpa: 0.45
+  weight_tcpa: 0.35
+  weight_uncertainty: 0.2
+scheduler:
+  dwell_time_s: 0.4
+  weight_threat: 0.5
+  weight_uncertainty: 0.25
+  weight_staleness: 0.25
+  max_staleness_cap_s: 15.0
+  slew_cost_weight: 0.15
+  reversal_penalty: 0.1
+  staleness_normalization_s: 12.0
+scenario:
+  name: eval_crossing
+  description: 'Crossing evaluation: four vessels on intersecting trajectories approaching
+    the surveillance zone from four quadrants.'
+  vessels:
+  - vessel_id: V01_EAST_TO_NW
+    name: Crossing Alpha
+    initial_position_m:
+    - 1650.0
+    - -350.0
+    speed_mps: 11.5
+    heading_deg: 162.0
+    maneuvers: []
+  - vessel_id: V02_NORTH_TO_SW
+    name: Crossing Bravo
+    initial_position_m:
+    - 300.0
+    - 1750.0
+    speed_mps: 10.0
+    heading_deg: 255.0
+    maneuvers: []
+  - vessel_id: V03_WEST_TO_SE
+    name: Crossing Charlie
+    initial_position_m:
+    - -1550.0
+    - 400.0
+    speed_mps: 12.0
+    heading_deg: 342.0
+    maneuvers: []
+  - vessel_id: V04_SOUTH_TO_NE
+    name: Crossing Delta
+    initial_position_m:
+    - -350.0
+    - -1700.0
+    speed_mps: 9.5
+    heading_deg: 75.0
+    maneuvers:
+    - time_s: 60.0
+      new_heading_deg: 65.0
+      new_speed_mps: 10.5
+  occlusions: []
+  procedural_vessels: null

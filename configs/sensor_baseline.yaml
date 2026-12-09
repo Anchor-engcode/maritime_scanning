@@ -1,0 +1,125 @@
+# =============================================================================
+# Maritime Scanning Baseline Configuration
+# =============================================================================
+# Parameter Provenance Legend:
+#   [ASSUMED]    - Engineering design assumption for analytical study
+#   [SIMULATED]  - Synthetic simulation parameter
+#   [DERIVED]    - Calculated from geometric or physical relations
+# NOTE: No values below are experimentally validated hardware measurements.
+# =============================================================================
+
+simulation:
+  dt_s: 0.1                      # [SIMULATED] Simulation time step (seconds)
+  duration_s: 120.0              # [SIMULATED] Default episode duration (seconds)
+  seed: 42                       # [SIMULATED] Master deterministic seed
+  world_radius_m: 3000.0         # [ASSUMED] Surveillance radius around sensor origin (m)
+  own_position_m: [0.0, 0.0]     # [ASSUMED] Sensor station location (East, North) in meters
+  own_velocity_mps: [0.0, 0.0]   # [ASSUMED] Stationary offshore platform / coastal station
+
+sensor:
+  horizontal_fov_deg: 60.0       # [ASSUMED] Horizontal field of view per camera (deg)
+  max_range_m: 2500.0            # [ASSUMED] Maximum optical detection range (m)
+  min_range_m: 15.0              # [ASSUMED] Minimum blind-zone range (m)
+  base_detection_prob: 0.92      # [ASSUMED] Base detection probability inside FOV at close range
+  range_decay_factor: 0.18       # [ASSUMED] Fractional Pd reduction at max_range_m
+  bearing_noise_std_deg: 0.35    # [ASSUMED] 1-sigma angular measurement noise (deg)
+  range_noise_std_m: 12.0        # [ASSUMED] 1-sigma range estimation noise (m)
+  num_sectors: 12                # [DERIVED] Discretized azimuth sectors (30 deg each)
+
+architectures:
+  fixed_azimuth_deg: 0.0         # [ASSUMED] Architecture A baseline pointing: 0 deg East
+  multi_fixed_count: 6           # [ASSUMED] Architecture B: 6 stationary cameras
+  multi_fixed_spacing_deg: 60.0  # [DERIVED] 360 / 6 = 60 deg nominal spacing
+  constant_rate_deg_per_s: 60.0  # [ASSUMED] Architecture C baseline angular velocity (deg/s)
+
+actuator:
+  active_profile: "direct_drive_bldc"  # Candidate profile selector
+  profiles:
+    direct_drive_bldc:
+      # [ASSUMED] Preliminary engineering estimates for a direct-drive BLDC pan stage
+      max_velocity_deg_s: 90.0
+      max_acceleration_deg_s2: 180.0
+      settling_time_s: 0.18
+      backlash_deg: 0.05
+      reversal_delay_s: 0.06
+      inertia_kg_m2: 0.085
+      coulomb_friction_nm: 0.12
+      viscous_friction_nm_s_rad: 0.04
+      aero_drag_coeff_nm_s2_rad2: 0.015
+      motor_efficiency: 0.82
+      quiescent_power_w: 6.0
+      continuous_rotation: true
+      min_angle_deg: -180.0
+      max_angle_deg: 180.0
+    geared_stepper:
+      # [ASSUMED] Preliminary estimates for geared NEMA-23 stepper with planetary reducer
+      max_velocity_deg_s: 60.0
+      max_acceleration_deg_s2: 120.0
+      settling_time_s: 0.30
+      backlash_deg: 0.45
+      reversal_delay_s: 0.12
+      inertia_kg_m2: 0.110
+      coulomb_friction_nm: 0.25
+      viscous_friction_nm_s_rad: 0.07
+      aero_drag_coeff_nm_s2_rad2: 0.015
+      motor_efficiency: 0.65
+      quiescent_power_w: 14.0
+      continuous_rotation: true
+      min_angle_deg: -180.0
+      max_angle_deg: 180.0
+    slip_ring_continuous:
+      # [ASSUMED] Preliminary estimates for BLDC + slip-ring continuous 360 deg assembly
+      max_velocity_deg_s: 110.0
+      max_acceleration_deg_s2: 200.0
+      settling_time_s: 0.15
+      backlash_deg: 0.08
+      reversal_delay_s: 0.05
+      inertia_kg_m2: 0.095
+      coulomb_friction_nm: 0.22       # Higher due to slip-ring brush contact
+      viscous_friction_nm_s_rad: 0.05
+      aero_drag_coeff_nm_s2_rad2: 0.015
+      motor_efficiency: 0.80
+      quiescent_power_w: 7.5
+      continuous_rotation: true
+      min_angle_deg: -180.0
+      max_angle_deg: 180.0
+    oscillating_pan:
+      # [ASSUMED] Preliminary estimates for cable-limited oscillating pan mechanism
+      max_velocity_deg_s: 75.0
+      max_acceleration_deg_s2: 150.0
+      settling_time_s: 0.22
+      backlash_deg: 0.20
+      reversal_delay_s: 0.10
+      inertia_kg_m2: 0.080
+      coulomb_friction_nm: 0.15
+      viscous_friction_nm_s_rad: 0.045
+      aero_drag_coeff_nm_s2_rad2: 0.015
+      motor_efficiency: 0.78
+      quiescent_power_w: 5.5
+      continuous_rotation: false
+      min_angle_deg: -175.0
+      max_angle_deg: 175.0
+
+tracking:
+  process_noise_std_mps2: 0.15   # [ASSUMED] Constant-velocity Kalman process noise
+  initial_pos_std_m: 25.0        # [ASSUMED] Initial position uncertainty (1-sigma)
+  initial_vel_std_mps: 5.0       # [ASSUMED] Initial velocity uncertainty (1-sigma)
+  track_coast_timeout_s: 45.0    # [ASSUMED] Max time without updates before track marked stale
+
+threat_assessment:
+  dcpa_critical_m: 250.0         # [ASSUMED] Critical DCPA threshold (m)
+  dcpa_warning_m: 800.0          # [ASSUMED] Warning DCPA threshold (m)
+  tcpa_warning_horizon_s: 180.0  # [ASSUMED] Warning horizon for TCPA (s)
+  weight_dcpa: 0.45              # [ASSUMED] Advisory weight for DCPA proximity
+  weight_tcpa: 0.35              # [ASSUMED] Advisory weight for TCPA urgency
+  weight_uncertainty: 0.20       # [ASSUMED] Advisory weight for track position uncertainty
+
+scheduler:
+  dwell_time_s: 0.40             # [ASSUMED] Minimum observation dwell after settling (s)
+  weight_threat: 0.50            # [ASSUMED] Priority weight for sector threat score
+  weight_uncertainty: 0.25       # [ASSUMED] Priority weight for track uncertainty in sector
+  weight_staleness: 0.25         # [ASSUMED] Priority weight for sector revisit staleness
+  max_staleness_cap_s: 15.0      # [ASSUMED] Hard staleness boost threshold (s)
+  slew_cost_weight: 0.15         # [ASSUMED] Penalty weight for slew time to candidate sector
+  reversal_penalty: 0.10         # [ASSUMED] Penalty for reversing actuator direction
+  staleness_normalization_s: 12.0 # [ASSUMED] Normalization scale for staleness term
